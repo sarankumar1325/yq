@@ -484,6 +484,22 @@ will output
 strings' with spaces and a '\'quote\'
 ```
 
+## Encode an empty string to sh
+Empty strings are quoted, so that they are still passed as an argument.
+
+Given a sample.yml file of:
+```yaml
+coolData: ""
+```
+then
+```bash
+yq '.coolData | @sh' sample.yml
+```
+will output
+```yaml
+''
+```
+
 ## Decode a base64 encoded string
 Decoded data is assumed to be a string.
 
