@@ -36,8 +36,9 @@ func (dec *base64Decoder) Init(reader io.Reader) error {
 		return err
 	}
 
-	// Strip leading and trailing whitespace
-	stripped := strings.TrimSpace(buf.String())
+	// Strip leading and trailing whitespace, and the line breaks of wrapped input:
+	// the decoder skips them, so they must not count towards the padding below.
+	stripped := strings.NewReplacer("\r", "", "\n", "").Replace(strings.TrimSpace(buf.String()))
 
 	// Add padding if needed (base64 strings should be a multiple of 4 characters)
 	padLen := len(stripped) % 4

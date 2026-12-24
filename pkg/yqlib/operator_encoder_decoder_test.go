@@ -311,6 +311,23 @@ var encoderDecoderOperatorScenarios = []expressionScenario{
 		},
 	},
 	{
+		description: "base64 decode wrapped text",
+		skipDoc:     true,
+		document:    "coolData: |\n  YSBzcGVj\n  aWFsIHN0\n  cmluZw==\n",
+		expression:  ".coolData | @base64d",
+		expected: []string{
+			"D0, P[coolData], (!!str)::a special string\n",
+		},
+	},
+	{
+		description: "base64url decode wrapped text",
+		skipDoc:     true,
+		expression:  `"YSBzcGVj\naWFsIHN0\ncmluZw" | @base64urld`,
+		expected: []string{
+			"D0, P[], (!!str)::a special string\n",
+		},
+	},
+	{
 		description: "base64 missing padding test",
 		skipDoc:     true,
 		expression:  `"Y2F0cw" | @base64d`,

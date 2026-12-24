@@ -58,6 +58,24 @@ will output
 a special string
 ```
 
+## Decode wrapped base64
+Line breaks are ignored, so you can decode the wrapped output of tools like `base64`.
+
+Given a sample.txt file of:
+```
+YSBzcGVj
+aWFsIHN0
+cmluZw==
+```
+then
+```bash
+yq -p=base64 -oy '.' sample.txt
+```
+will output
+```yaml
+a special string
+```
+
 ## Encode base64: string
 Given a sample.yml file of:
 ```yaml

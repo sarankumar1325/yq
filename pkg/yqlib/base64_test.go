@@ -13,6 +13,7 @@ import (
 const base64EncodedSimple = "YSBzcGVjaWFsIHN0cmluZw=="
 const base64DecodedSimpleExtraSpaces = "\n " + base64EncodedSimple + "  \n"
 const base64DecodedSimple = "a special string"
+const base64EncodedWrapped = "YSBzcGVj\naWFsIHN0\ncmluZw=="
 
 const base64EncodedUTF8 = "V29ya3Mgd2l0aCBVVEYtMTYg8J+Yig=="
 const base64DecodedUTF8 = "Works with UTF-16 😊"
@@ -72,6 +73,27 @@ var base64Scenarios = []formatScenario{
 		input:          base64DecodedSimpleExtraSpaces,
 		expected:       base64DecodedSimple + "\n",
 		scenarioType:   "decode",
+	},
+	{
+		description:    "Decode wrapped base64",
+		subdescription: "Line breaks are ignored, so you can decode the wrapped output of tools like `base64`.",
+		input:          base64EncodedWrapped,
+		expected:       base64DecodedSimple + "\n",
+		scenarioType:   "decode",
+	},
+	{
+		skipDoc:      true,
+		description:  "decode wrapped with CRLF line endings",
+		input:        "YSBzcGVj\r\naWFsIHN0\r\ncmluZw==\r\n",
+		expected:     base64DecodedSimple + "\n",
+		scenarioType: "decode",
+	},
+	{
+		skipDoc:      true,
+		description:  "decode wrapped with missing padding",
+		input:        "Y2F0\ncw\n",
+		expected:     base64DecodedMissingPadding + "\n",
+		scenarioType: "decode",
 	},
 	{
 		skipDoc:      true,
